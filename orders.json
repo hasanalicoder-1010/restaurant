@@ -1,0 +1,29 @@
+[
+    {
+        "id": 1,
+        "customer": "Hasan",
+        "food": "Pizza",
+        "arrival": 0,
+        "burst": 5,
+        "priority": 2,
+        "delivery_time": 10
+    },
+    {
+        "id": 2,
+        "customer": "Aisha",
+        "food": "Burger",
+        "arrival": 2,
+        "burst": 3,
+        "priority": 1,
+        "delivery_time": 8
+    },
+    {
+        "id": 3,
+        "customer": "hasan",
+        "food": "biryani",
+        "arrival": 6,
+        "burst": 25,
+        "priority": 2,
+        "delivery_time": 36
+    }
+]

@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <h2 class="mb-4">
+        📊 Scheduling Reports
+    </h2>
+
+    <div class="row">
+
+        <div class="col-md-3">
+
+            <div class="card dashboard-card shadow">
+
+                <div class="card-body">
+
+                    <h5>FCFS</h5>
+
+                    <h2>
+                        {{ fcfs_result.avg_waiting }}
+                    </h2>
+
+                    <small>Avg Waiting</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card dashboard-card shadow">
+
+                <div class="card-body">
+
+                    <h5>SJF</h5>
+
+                    <h2>
+                        {{ sjf_result.avg_waiting }}
+                    </h2>
+
+                    <small>Avg Waiting</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card dashboard-card shadow">
+
+                <div class="card-body">
+
+                    <h5>Priority</h5>
+
+                    <h2>
+                        {{ priority_result.avg_waiting }}
+                    </h2>
+
+                    <small>Avg Waiting</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card dashboard-card shadow">
+
+                <div class="card-body">
+
+                    <h5>Round Robin</h5>
+
+                    <h2>
+                        {{ rr_result.avg_waiting }}
+                    </h2>
+
+                    <small>Avg Waiting</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow mt-5">
+
+        <div class="card-header bg-dark text-white">
+
+            <h4>
+                Best Performing Algorithm
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="alert alert-success">
+
+                <h4>
+                    {{ best_algorithm[0] }}
+                </h4>
+
+                <p>
+                    Average Waiting Time:
+                    {{ best_algorithm[1] }}
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow mt-4">
+
+        <div class="card-header">
+            <h4>Algorithm Comparison</h4>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <thead>
+
+                <tr>
+                    <th>Algorithm</th>
+                    <th>Average Waiting Time</th>
+                    <th>Average Turnaround Time</th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr>
+                    <td>FCFS</td>
+                    <td>{{ fcfs_result.avg_waiting }}</td>
+                    <td>{{ fcfs_result.avg_turnaround }}</td>
+                </tr>
+
+                <tr>
+                    <td>SJF</td>
+                    <td>{{ sjf_result.avg_waiting }}</td>
+                    <td>{{ sjf_result.avg_turnaround }}</td>
+                </tr>
+
+                <tr>
+                    <td>Priority</td>
+                    <td>{{ priority_result.avg_waiting }}</td>
+                    <td>{{ priority_result.avg_turnaround }}</td>
+                </tr>
+
+                <tr>
+                    <td>Round Robin</td>
+                    <td>{{ rr_result.avg_waiting }}</td>
+                    <td>{{ rr_result.avg_turnaround }}</td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

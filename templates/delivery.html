@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <h2 class="mb-4">
+        🚚 Delivery Management
+    </h2>
+
+    <p class="text-muted">
+        Compare Priority Scheduling and Round Robin for delivery assignment.
+    </p>
+
+    <!-- PRIORITY -->
+
+    <div class="card shadow mb-5">
+
+        <div class="card-header bg-success text-white">
+            <h4>Priority Scheduling</h4>
+        </div>
+
+        <div class="card-body">
+
+            <div class="alert alert-info">
+                VIP deliveries are dispatched first.
+            </div>
+
+            <h5>
+                Average Waiting Time:
+                {{ priority_result.avg_waiting }}
+            </h5>
+
+            <h5>
+                Average Turnaround Time:
+                {{ priority_result.avg_turnaround }}
+            </h5>
+
+            <div class="gantt-container my-3">
+
+                {% for customer in priority_result.execution_order %}
+                <div class="gantt-box">
+                    {{ customer }}
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <table class="table table-bordered">
+
+                <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Food</th>
+                    <th>Delivery Time</th>
+                    <th>Priority</th>
+                    <th>Waiting</th>
+                    <th>Turnaround</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                {% for order in priority_result.data %}
+                <tr>
+                    <td>{{ order.customer }}</td>
+                    <td>{{ order.food }}</td>
+                    <td>{{ order.delivery_time }}</td>
+                    <td>{{ order.priority }}</td>
+                    <td>{{ order.waiting }}</td>
+                    <td>{{ order.turnaround }}</td>
+                </tr>
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- ROUND ROBIN -->
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h4>Round Robin (Quantum = 2)</h4>
+        </div>
+
+        <div class="card-body">
+
+            <div class="alert alert-warning">
+                Delivery riders share deliveries fairly.
+            </div>
+
+            <h5>
+                Average Waiting Time:
+                {{ rr_result.avg_waiting }}
+            </h5>
+
+            <h5>
+                Average Turnaround Time:
+                {{ rr_result.avg_turnaround }}
+            </h5>
+
+            <div class="gantt-container my-3">
+
+                {% for customer in rr_result.execution_order %}
+                <div class="gantt-box">
+                    {{ customer }}
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <table class="table table-bordered">
+
+                <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Food</th>
+                    <th>Delivery Time</th>
+                    <th>Waiting</th>
+                    <th>Turnaround</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                {% for order in rr_result.data %}
+                <tr>
+                    <td>{{ order.customer }}</td>
+                    <td>{{ order.food }}</td>
+                    <td>{{ order.delivery_time }}</td>
+                    <td>{{ order.waiting }}</td>
+                    <td>{{ order.turnaround }}</td>
+                </tr>
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

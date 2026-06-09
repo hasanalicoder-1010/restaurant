@@ -1,0 +1,259 @@
+/* =========================
+   GENERAL
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f4f6f9;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+
+.wrapper{
+    display:flex;
+    min-height:100vh;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar{
+    width:260px;
+    background:#212529;
+    color:white;
+    padding:20px;
+    position:fixed;
+    height:100vh;
+    overflow-y:auto;
+}
+
+.sidebar h3{
+    color:#ffc107;
+    font-weight:bold;
+    margin-bottom:30px;
+}
+
+.sidebar a{
+    display:block;
+    text-decoration:none;
+    color:white;
+    padding:12px;
+    margin-bottom:8px;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    background:#343a40;
+    color:#ffc107;
+}
+
+.sidebar i{
+    width:25px;
+}
+
+/* =========================
+   CONTENT AREA
+========================= */
+
+.content{
+    margin-left:260px;
+    width:100%;
+    padding:25px;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.dashboard-card{
+    border:none;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.dashboard-card:hover{
+    transform:translateY(-5px);
+}
+
+.dashboard-card .card-body{
+    text-align:center;
+    padding:30px;
+}
+
+.dashboard-card h5{
+    color:#6c757d;
+}
+
+.dashboard-card h1{
+    font-size:45px;
+    font-weight:bold;
+}
+
+/* =========================
+   BOOTSTRAP CARD
+========================= */
+
+.card{
+    border:none;
+    border-radius:15px;
+}
+
+.card-header{
+    background:white;
+    font-weight:bold;
+    border-bottom:1px solid #ddd;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn-success{
+    border-radius:10px;
+}
+
+.btn-danger{
+    border-radius:8px;
+}
+
+/* =========================
+   TABLES
+========================= */
+
+.table{
+    vertical-align:middle;
+}
+
+.table thead{
+    background:#212529;
+    color:white;
+}
+
+.table tbody tr:hover{
+    background:#f8f9fa;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.form-control{
+    border-radius:10px;
+}
+
+.form-control:focus{
+    box-shadow:none;
+    border-color:#ffc107;
+}
+
+/* =========================
+   GANTT CHART
+========================= */
+
+.gantt-container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:15px;
+}
+
+.gantt-box{
+    background:#0d6efd;
+    color:white;
+    padding:15px;
+    border-radius:10px;
+    min-width:100px;
+    text-align:center;
+    font-weight:bold;
+}
+
+/* =========================
+   REPORT CARDS
+========================= */
+
+.report-card{
+    border-left:5px solid #0d6efd;
+}
+
+.report-title{
+    font-size:18px;
+    font-weight:bold;
+}
+
+/* =========================
+   STATISTICS
+========================= */
+
+.stat-number{
+    font-size:32px;
+    font-weight:bold;
+    color:#0d6efd;
+}
+
+/* =========================
+   BADGES
+========================= */
+
+.priority-high{
+    background:#dc3545;
+    color:white;
+    padding:5px 10px;
+    border-radius:20px;
+}
+
+.priority-medium{
+    background:#ffc107;
+    padding:5px 10px;
+    border-radius:20px;
+}
+
+.priority-low{
+    background:#198754;
+    color:white;
+    padding:5px 10px;
+    border-radius:20px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:992px){
+
+    .sidebar{
+        width:100%;
+        position:relative;
+        height:auto;
+    }
+
+    .content{
+        margin-left:0;
+    }
+
+    .wrapper{
+        flex-direction:column;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .dashboard-card h1{
+        font-size:30px;
+    }
+
+    .content{
+        padding:15px;
+    }
+
+}

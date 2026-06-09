@@ -1,0 +1,377 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <h2 class="mb-4">
+        🍳 Module 2 - Kitchen Management
+    </h2>
+
+    <p class="text-muted">
+        Compare SJF and Priority Scheduling for Kitchen Order Processing
+    </p>
+
+    <!-- ========================= -->
+    <!-- SJF SECTION -->
+    <!-- ========================= -->
+
+    <div class="card shadow mb-5">
+
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">
+                SJF (Shortest Job First)
+            </h4>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row mb-4">
+
+                <div class="col-md-6">
+
+                    <div class="report-card p-3 shadow-sm">
+
+                        <h5>Average Waiting Time</h5>
+
+                        <div class="stat-number">
+                            {{ sjf_result.avg_waiting }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="report-card p-3 shadow-sm">
+
+                        <h5>Average Turnaround Time</h5>
+
+                        <div class="stat-number">
+                            {{ sjf_result.avg_turnaround }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Execution Order -->
+
+            <h5>Execution Order</h5>
+
+            <div class="gantt-container mb-4">
+
+                {% for customer in sjf_result.execution_order %}
+
+                <div class="gantt-box">
+                    {{ customer }}
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- Table -->
+
+            <table class="table table-bordered table-striped">
+
+                <thead>
+
+                <tr>
+
+                    <th>Customer</th>
+                    <th>Food</th>
+                    <th>Arrival</th>
+                    <th>Cook Time</th>
+                    <th>Priority</th>
+                    <th>Start</th>
+                    <th>Completion</th>
+                    <th>Waiting</th>
+                    <th>Turnaround</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for order in sjf_result.data %}
+
+                <tr>
+
+                    <td>{{ order.customer }}</td>
+
+                    <td>{{ order.food }}</td>
+
+                    <td>{{ order.arrival }}</td>
+
+                    <td>{{ order.burst }}</td>
+
+                    <td>
+
+                        {% if order.priority == 1 %}
+                            <span class="priority-high">
+                                VIP
+                            </span>
+
+                        {% elif order.priority == 2 %}
+                            <span class="priority-medium">
+                                Medium
+                            </span>
+
+                        {% else %}
+                            <span class="priority-low">
+                                Normal
+                            </span>
+                        {% endif %}
+
+                    </td>
+
+                    <td>{{ order.start }}</td>
+
+                    <td>{{ order.completion }}</td>
+
+                    <td>{{ order.waiting }}</td>
+
+                    <td>{{ order.turnaround }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- PRIORITY SECTION -->
+    <!-- ========================= -->
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            <h4 class="mb-0">
+                Priority Scheduling
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row mb-4">
+
+                <div class="col-md-6">
+
+                    <div class="report-card p-3 shadow-sm">
+
+                        <h5>Average Waiting Time</h5>
+
+                        <div class="stat-number">
+                            {{ priority_result.avg_waiting }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="report-card p-3 shadow-sm">
+
+                        <h5>Average Turnaround Time</h5>
+
+                        <div class="stat-number">
+                            {{ priority_result.avg_turnaround }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Execution Order -->
+
+            <h5>Execution Order</h5>
+
+            <div class="gantt-container mb-4">
+
+                {% for customer in priority_result.execution_order %}
+
+                <div class="gantt-box">
+                    {{ customer }}
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- Table -->
+
+            <table class="table table-bordered table-striped">
+
+                <thead>
+
+                <tr>
+
+                    <th>Customer</th>
+                    <th>Food</th>
+                    <th>Arrival</th>
+                    <th>Cook Time</th>
+                    <th>Priority</th>
+                    <th>Start</th>
+                    <th>Completion</th>
+                    <th>Waiting</th>
+                    <th>Turnaround</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for order in priority_result.data %}
+
+                <tr>
+
+                    <td>{{ order.customer }}</td>
+
+                    <td>{{ order.food }}</td>
+
+                    <td>{{ order.arrival }}</td>
+
+                    <td>{{ order.burst }}</td>
+
+                    <td>
+
+                        {% if order.priority == 1 %}
+                            <span class="priority-high">
+                                VIP
+                            </span>
+
+                        {% elif order.priority == 2 %}
+                            <span class="priority-medium">
+                                Medium
+                            </span>
+
+                        {% else %}
+                            <span class="priority-low">
+                                Normal
+                            </span>
+                        {% endif %}
+
+                    </td>
+
+                    <td>{{ order.start }}</td>
+
+                    <td>{{ order.completion }}</td>
+
+                    <td>{{ order.waiting }}</td>
+
+                    <td>{{ order.turnaround }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- COMPARISON SUMMARY -->
+    <!-- ========================= -->
+
+    <div class="card shadow mt-5">
+
+        <div class="card-header bg-dark text-white">
+
+            <h4 class="mb-0">
+                Performance Comparison
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <thead>
+
+                <tr>
+
+                    <th>Algorithm</th>
+                    <th>Average Waiting Time</th>
+                    <th>Average Turnaround Time</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr>
+
+                    <td>SJF</td>
+
+                    <td>{{ sjf_result.avg_waiting }}</td>
+
+                    <td>{{ sjf_result.avg_turnaround }}</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Priority</td>
+
+                    <td>{{ priority_result.avg_waiting }}</td>
+
+                    <td>{{ priority_result.avg_turnaround }}</td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+            {% if sjf_result.avg_waiting < priority_result.avg_waiting %}
+
+                <div class="alert alert-success">
+
+                    <strong>Recommendation:</strong>
+
+                    SJF performs better because it has a lower average waiting time.
+
+                </div>
+
+            {% else %}
+
+                <div class="alert alert-warning">
+
+                    <strong>Recommendation:</strong>
+
+                    Priority Scheduling performs better for VIP customer handling.
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

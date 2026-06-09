@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <h2 class="mb-4">
+        👨‍🍳 Chef Resource Sharing
+    </h2>
+
+    <p class="text-muted">
+        Compare Round Robin and FCFS for chef scheduling.
+    </p>
+
+    <!-- ROUND ROBIN -->
+
+    <div class="card shadow mb-5">
+
+        <div class="card-header bg-primary text-white">
+            <h4>Round Robin</h4>
+        </div>
+
+        <div class="card-body">
+
+            <h5>
+                Average Waiting Time:
+                {{ rr_result.avg_waiting }}
+            </h5>
+
+            <h5>
+                Average Turnaround Time:
+                {{ rr_result.avg_turnaround }}
+            </h5>
+
+            <div class="gantt-container my-3">
+
+                {% for process in rr_result.execution_order %}
+                <div class="gantt-box">
+                    {{ process }}
+                </div>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FCFS -->
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+            <h4>FCFS</h4>
+        </div>
+
+        <div class="card-body">
+
+            <h5>
+                Average Waiting Time:
+                {{ fcfs_result.avg_waiting }}
+            </h5>
+
+            <h5>
+                Average Turnaround Time:
+                {{ fcfs_result.avg_turnaround }}
+            </h5>
+
+            <div class="gantt-container my-3">
+
+                {% for process in fcfs_result.execution_order %}
+                <div class="gantt-box">
+                    {{ process }}
+                </div>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

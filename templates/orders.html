@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <h2 class="mb-4">
+        Module 1 - Order Management
+    </h2>
+
+    <p class="text-muted">
+        Comparison of FCFS and SJF Scheduling Algorithms
+    </p>
+
+    <!-- ========================= -->
+    <!-- FCFS SECTION -->
+    <!-- ========================= -->
+
+    <div class="card shadow mb-4">
+
+        <div class="card-header">
+            <h4>FCFS (First Come First Serve)</h4>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row mb-3">
+
+                <div class="col-md-6">
+
+                    <div class="report-card p-3 shadow-sm">
+
+                        <div class="report-title">
+                            Average Waiting Time
+                        </div>
+
+                        <div class="stat-number">
+                            {{ fcfs_result.avg_waiting }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="report-card p-3 shadow-sm">
+
+                        <div class="report-title">
+                            Average Turnaround Time
+                        </div>
+
+                        <div class="stat-number">
+                            {{ fcfs_result.avg_turnaround }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <h5>Execution Order</h5>
+
+            <div class="gantt-container">
+
+                {% for process in fcfs_result.execution_order %}
+
+                <div class="gantt-box">
+                    {{ process }}
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <hr>
+
+            <table class="table table-bordered table-striped">
+
+                <thead>
+
+                <tr>
+                    <th>Customer</th>
+                    <th>Food</th>
+                    <th>Arrival</th>
+                    <th>Burst</th>
+                    <th>Priority</th>
+                    <th>Start</th>
+                    <th>Completion</th>
+                    <th>Waiting</th>
+                    <th>Turnaround</th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for order in fcfs_result.data %}
+
+                <tr>
+
+                    <td>{{ order.customer }}</td>
+                    <td>{{ order.food }}</td>
+                    <td>{{ order.arrival }}</td>
+                    <td>{{ order.burst }}</td>
+                    <td>{{ order.priority }}</td>
+                    <td>{{ order.start }}</td>
+                    <td>{{ order.completion }}</td>
+                    <td>{{ order.waiting }}</td>
+                    <td>{{ order.turnaround }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- SJF SECTION -->
+    <!-- ========================= -->
+
+    <div class="card shadow">
+
+        <div class="card-header">
+            <h4>SJF (Shortest Job First)</h4>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row mb-3">
+
+                <div class="col-md-6">
+
+                    <div class="report-card p-3 shadow-sm">
+
+                        <div class="report-title">
+                            Average Waiting Time
+                        </div>
+
+                        <div class="stat-number">
+                            {{ sjf_result.avg_waiting }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="report-card p-3 shadow-sm">
+
+                        <div class="report-title">
+                            Average Turnaround Time
+                        </div>
+
+                        <div class="stat-number">
+                            {{ sjf_result.avg_turnaround }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <h5>Execution Order</h5>
+
+            <div class="gantt-container">
+
+                {% for process in sjf_result.execution_order %}
+
+                <div class="gantt-box">
+                    {{ process }}
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <hr>
+
+            <table class="table table-bordered table-striped">
+
+                <thead>
+
+                <tr>
+                    <th>Customer</th>
+                    <th>Food</th>
+                    <th>Arrival</th>
+                    <th>Burst</th>
+                    <th>Priority</th>
+                    <th>Start</th>
+                    <th>Completion</th>
+                    <th>Waiting</th>
+                    <th>Turnaround</th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for order in sjf_result.data %}
+
+                <tr>
+
+                    <td>{{ order.customer }}</td>
+                    <td>{{ order.food }}</td>
+                    <td>{{ order.arrival }}</td>
+                    <td>{{ order.burst }}</td>
+                    <td>{{ order.priority }}</td>
+                    <td>{{ order.start }}</td>
+                    <td>{{ order.completion }}</td>
+                    <td>{{ order.waiting }}</td>
+                    <td>{{ order.turnaround }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
